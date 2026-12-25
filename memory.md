@@ -56,10 +56,11 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
 
 - **2026-12-25** — Branche `chore/dead-code-cleanup` : nettoyage du code mort C# (24 fichiers,
   +17/−727, 78 tests verts ; toujours non commité) et portage Rust dans `rust/` (workspace
-  cargo x86 : `sam-core`, `sam-picker`, `sam-game` ; poussé sur `fork/master` le 2026-12-26). Téléchargements Rust via WinHTTP : TLS schannel,
-  proxy système (PAC/WPAD), Negotiate/NTLM (proxy seulement) avec les identifiants réseau
-  Windows, Basic si le proxy d'environnement porte un utilisateur/mot de passe ; limite : proxy
-  Basic sans mot de passe et SOCKS non gérés.
+  cargo x86 : `sam-core`, `sam-picker`, `sam-game` ; poussé sur `fork/master` le 2026-12-26).
+  Téléchargements Rust via WinHTTP : TLS schannel, proxy système (PAC/WPAD), Negotiate/NTLM
+  (proxy seulement) avec les identifiants réseau Windows, Basic si le proxy d'environnement
+  porte un utilisateur/mot de passe ; limite : proxy Basic sans mot de passe et SOCKS non
+  gérés.
 - **2026-12-25 (soir)** — Test E2E du portage Rust avec Steam (`E:\jeux\steam`) : picker egui
   (6765 jeux, logos, filtre Junk + recherche → Spacewar, double-clic → SAM.Game), manager
   Spacewar (5 succès, 6 stats). Aller-retour succès + stat sur l'app 1459560 (déverrouillé →
@@ -81,8 +82,9 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   Commandes rejouées localement (SDK 10.0.400, Rust 1.100.1) : tout passe ; `actionlint`
   propre. Poussée sur `fork/master` (commit `cc239e0`) : run 51865142213 vert — C# en 47 s,
   Rust en 6 min 37 s.
-- **2026-12-26 (suite)** — Script de release Rust `rust/release.ps1` (poussé sur `fork/master`) : lance
-  `build.ps1`, lit la version dans `[workspace.package]` de `rust/Cargo.toml`, puis écrit
+- **2026-12-26 (suite)** — Script de release Rust `rust/release.ps1` (poussé sur
+  `fork/master`) : lance `build.ps1`, lit la version dans `[workspace.package]` de
+  `rust/Cargo.toml`, puis écrit
   `rust/dist/SteamAchievementManager-<version>.zip` (SAM.Picker.exe + SAM.Game.exe à la
   racine) et `SteamAchievementManager-<version>.zip.sha256` (`<sha256 minuscule>  <nom du
   zip>`, sans saut de ligne, format de l'asset C#). Testé : archive relue (2 entrées, hash
@@ -160,11 +162,12 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
 
 ## État actuel / à faire
 
-- **Publié et vérifié** : release `7.1.0` (tag = `master` = `455a0cd`), 12 commits poussés
-  sur `fork`, arbre propre, 68 tests verts, E2E auto-update OK, `README.md` (EN) +
-  `README.fr.md` (FR) réécrits pour présenter le fork.
-- **master (fork)** : `cc239e0` (2026-12-26) — portage Rust + CI verte ; le nettoyage C#
-  attend toujours d'être commité.
+- **Releases publiées** : `7.1.0` (2026-10-09 ; tag `455a0cd`, 68 tests, E2E auto-update
+  OK) ; `v8.0` (2026-11-01) : asset zip incomplet, zip + `.sha256` reconstruits locaux à
+  re-téléverser.
+- **master (fork)** : `26ccb05` (2026-12-26) — `cc239e0` portage Rust (`rust/`) + CI
+  GitHub Actions verte (runs 51865142213 et 51866071899), `26ccb05` mémoire ; le nettoyage
+  C# reste non commité sur la branche `chore/dead-code-cleanup`.
 - **Ouvert / facultatif** :
   - adoucir le libellé « > 5000 jeux » si la bibliothèque de la machine est légitime
     (6637 jeux remontés pendant les tests) ;
