@@ -54,6 +54,42 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   chaque démarrage, les boutons « Refresh Games »/« Add Game » désactivés et **l'avertissement
   > 5000 jeux jamais affiché**. Corrigé, tout re-testé, zip **et tag refaits**.
 
+- **2026-12-25** — Branche `chore/dead-code-cleanup` (non commitée) : nettoyage du code mort
+  C# (24 fichiers, +17/−727, 78 tests verts) et portage Rust dans `rust/` (workspace cargo
+  x86 : `sam-core`, `sam-picker`, `sam-game`). Téléchargements Rust via WinHTTP : TLS schannel,
+  proxy système (PAC/WPAD), Negotiate/NTLM (proxy seulement) avec les identifiants réseau
+  Windows, Basic si le proxy d'environnement porte un utilisateur/mot de passe ; limite : proxy
+  Basic sans mot de passe et SOCKS non gérés.
+- **2026-12-25 (soir)** — Test E2E du portage Rust avec Steam (`E:\jeux\steam`) : picker egui
+  (6765 jeux, logos, filtre Junk + recherche → Spacewar, double-clic → SAM.Game), manager
+  Spacewar (5 succès, 6 stats). Aller-retour succès + stat sur l'app 1459560 (déverrouillé →
+  relu par un process neuf → verrouillé ; stat 0 → 42 → 0), état final identique à l'initial ;
+  Spacewar : tous les succès restent débloqués, `ACH_TRAVEL_FAR_ACCUM` ré-horodaté au 25/12
+  23:44. Bug trouvé et corrigé : un texte de stat invalide perdait son message « Invalid
+  value » (egui signale `lost_focus` deux frames de suite) → `commit_stat_row` ne relâche
+  plus l'erreur, 74 tests. Auto-update : 8.0.0 → « up to date » ; vieux build 7.0.0 →
+  téléchargement v8.0, SHA-256 OK, extraction, relance. Défaut trouvé : le zip publié v8.0
+  ne contenait que SAM.Game.exe + SAM.Picker.exe (C#) → relance en `FileNotFoundException`
+  (SAM.API). Zip local reconstruit depuis `upload\` (exes + SAM.API.dll + System.*.dll +
+  `.config` + LICENSE.txt, 11 fichiers, SHA-256 `a0452ded…`) et vérifié (extraction propre →
+  le picker C# démarre) ; asset GitHub à re-téléverser.
+- **2026-12-26** — CI GitHub Actions (`.github/workflows/ci.yml`, non commitée) : job C#
+  (SDK 10, `dotnet restore`/`build`/`test` Release x86 net48, 78 tests) et job Rust
+  (`i686-pc-windows-msvc` via `rust/.cargo/config.toml` : `cargo fmt --check`, clippy
+  `-D warnings`, tests, build release), sur push (toutes branches), PR et déclenchement
+  manuel. `checkout@v7`, `setup-dotnet@v6`, `rust-toolchain@stable`, `rust-cache@v2`.
+  Commandes rejouées localement (SDK 10.0.400, Rust 1.100.1) : tout passe ; `actionlint`
+  propre. Pas encore exécutée sur GitHub (rien poussé).
+- **2026-12-26 (suite)** — Script de release Rust `rust/release.ps1` (non commité) : lance
+  `build.ps1`, lit la version dans `[workspace.package]` de `rust/Cargo.toml`, puis écrit
+  `rust/dist/SteamAchievementManager-<version>.zip` (SAM.Picker.exe + SAM.Game.exe à la
+  racine) et `SteamAchievementManager-<version>.zip.sha256` (`<sha256 minuscule>  <nom du
+  zip>`, sans saut de ligne, format de l'asset C#). Testé : archive relue (2 entrées, hash
+  `sha256sum` identique), `.sha256` lu par la règle de `extract_checksum`, et
+  `UPDATER_SCRIPT` de `update.rs` appliqué sur un dossier temporaire : hash accepté, exes
+  extraits identiques à `dist/`, dossier de mise à jour supprimé (relance sautée avec un
+  exe factice ; la relance réelle est validée par l'E2E auto-update).
+
 ## Décisions structurantes (ne pas rouvrir sans raison)
 
 - **Pas de PR sur l'amont.** Tout passe par le fork et ses releases ; `origin` ne reçoit
@@ -122,8 +158,6 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   sur `fork`, arbre propre, 68 tests verts, E2E auto-update OK, `README.md` (EN) +
   `README.fr.md` (FR) réécrits pour présenter le fork.
 - **Ouvert / facultatif** :
-  - CI GitHub Actions sur le fork (build + tests) — l'AppVeyor d'amont
-    (`.appveyor.yml`) ne tourne pas ici ;
   - adoucir le libellé « > 5000 jeux » si la bibliothèque de la machine est légitime
     (6637 jeux remontés pendant les tests) ;
   - #439 reste indéterminé, #609 reste sur la PR amont #613 ;

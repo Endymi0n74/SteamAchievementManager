@@ -1,0 +1,3 @@
+# The local Steam client (steamclient.dll) is 32-bit, like the C# solution.
+[build]
+target = "i686-pc-windows-msvc"
