@@ -54,9 +54,9 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   chaque démarrage, les boutons « Refresh Games »/« Add Game » désactivés et **l'avertissement
   > 5000 jeux jamais affiché**. Corrigé, tout re-testé, zip **et tag refaits**.
 
-- **2026-12-25** — Branche `chore/dead-code-cleanup` (non commitée) : nettoyage du code mort
-  C# (24 fichiers, +17/−727, 78 tests verts) et portage Rust dans `rust/` (workspace cargo
-  x86 : `sam-core`, `sam-picker`, `sam-game`). Téléchargements Rust via WinHTTP : TLS schannel,
+- **2026-12-25** — Branche `chore/dead-code-cleanup` : nettoyage du code mort C# (24 fichiers,
+  +17/−727, 78 tests verts ; toujours non commité) et portage Rust dans `rust/` (workspace
+  cargo x86 : `sam-core`, `sam-picker`, `sam-game` ; poussé sur `fork/master` le 2026-12-26). Téléchargements Rust via WinHTTP : TLS schannel,
   proxy système (PAC/WPAD), Negotiate/NTLM (proxy seulement) avec les identifiants réseau
   Windows, Basic si le proxy d'environnement porte un utilisateur/mot de passe ; limite : proxy
   Basic sans mot de passe et SOCKS non gérés.
@@ -73,14 +73,15 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   (SAM.API). Zip local reconstruit depuis `upload\` (exes + SAM.API.dll + System.*.dll +
   `.config` + LICENSE.txt, 11 fichiers, SHA-256 `a0452ded…`) et vérifié (extraction propre →
   le picker C# démarre) ; asset GitHub à re-téléverser.
-- **2026-12-26** — CI GitHub Actions (`.github/workflows/ci.yml`, non commitée) : job C#
+- **2026-12-26** — CI GitHub Actions (`.github/workflows/ci.yml`) : job C#
   (SDK 10, `dotnet restore`/`build`/`test` Release x86 net48, 78 tests) et job Rust
   (`i686-pc-windows-msvc` via `rust/.cargo/config.toml` : `cargo fmt --check`, clippy
   `-D warnings`, tests, build release), sur push (toutes branches), PR et déclenchement
   manuel. `checkout@v7`, `setup-dotnet@v6`, `rust-toolchain@stable`, `rust-cache@v2`.
   Commandes rejouées localement (SDK 10.0.400, Rust 1.100.1) : tout passe ; `actionlint`
-  propre. Pas encore exécutée sur GitHub (rien poussé).
-- **2026-12-26 (suite)** — Script de release Rust `rust/release.ps1` (non commité) : lance
+  propre. Poussée sur `fork/master` (commit `cc239e0`) : run 51865142213 vert — C# en 47 s,
+  Rust en 6 min 37 s.
+- **2026-12-26 (suite)** — Script de release Rust `rust/release.ps1` (poussé sur `fork/master`) : lance
   `build.ps1`, lit la version dans `[workspace.package]` de `rust/Cargo.toml`, puis écrit
   `rust/dist/SteamAchievementManager-<version>.zip` (SAM.Picker.exe + SAM.Game.exe à la
   racine) et `SteamAchievementManager-<version>.zip.sha256` (`<sha256 minuscule>  <nom du
@@ -89,6 +90,11 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   `UPDATER_SCRIPT` de `update.rs` appliqué sur un dossier temporaire : hash accepté, exes
   extraits identiques à `dist/`, dossier de mise à jour supprimé (relance sautée avec un
   exe factice ; la relance réelle est validée par l'E2E auto-update).
+- **2026-12-26 (soir)** — Commit `cc239e0` sur `master` : CI + portage Rust (`rust/`, dont
+  `release.ps1`) + `memory.md` ; poussé sur `fork/master` ; run GitHub Actions 51865142213
+  vert : C# (net48, x86) et Rust (i686-pc-windows-msvc) OK. Restent non commités : le
+  nettoyage C# (`chore/dead-code-cleanup`), les zip/sha C# reconstruits ; l'asset v8.0
+  GitHub reste à re-téléverser.
 
 ## Décisions structurantes (ne pas rouvrir sans raison)
 
@@ -157,6 +163,8 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
 - **Publié et vérifié** : release `7.1.0` (tag = `master` = `455a0cd`), 12 commits poussés
   sur `fork`, arbre propre, 68 tests verts, E2E auto-update OK, `README.md` (EN) +
   `README.fr.md` (FR) réécrits pour présenter le fork.
+- **master (fork)** : `cc239e0` (2026-12-26) — portage Rust + CI verte ; le nettoyage C#
+  attend toujours d'être commité.
 - **Ouvert / facultatif** :
   - adoucir le libellé « > 5000 jeux » si la bibliothèque de la machine est légitime
     (6637 jeux remontés pendant les tests) ;
