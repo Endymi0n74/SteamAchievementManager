@@ -160,6 +160,32 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   `UpdateChecker.cs` et lancé avec les mêmes arguments, supprime tout le dossier et
   relance en 8.0.1. Aucun correctif nécessaire.
 
+- **2026-12-26 (E2E refus d'une mise à jour altérée)** — Rejeu réel du parcours
+  d'auto-update avec l'API GitHub redirigée vers un serveur local (copie de test de
+  `SAM.Picker.exe` où seule la chaîne d'URL est remplacée à longueur égale, release
+  factice `v8.0.2`) : (1) 7.1.0 + archive 8.0.1 avec un octet modifié → dialogue
+  « Update » : « Could not install the update. (Checksum mismatch (<calculé> !=
+  <publié>): the download was corrupted and the update was not applied.) », dossier
+  intact (12 fichiers, SHA-256 inchangés), aucun helper lancé, aucun dossier
+  `sam-update-*` restant ; (2) 7.1.0 + `.sha256` altéré → même refus ; (3) 7.1.0 +
+  `.sha256` malformé → « The published checksum is missing or malformed; the update was
+  not applied. » ; (4) copie de test du picker 8.0.1 publié + archive altérée → même
+  refus, 11 fichiers intacts. Aucun correctif nécessaire.
+
+- **2026-12-26 (E2E maj avec SAM.Game ouvert)** — Rejeu réel 7.1.0 → `v8.0.1`
+  avec `SAM.Game.exe 480` (Spacewar, 7.1.0, fenêtre « Steam Achievement Manager 7.1.0
+  | Spacewar ») ouvert pendant le téléchargement : dialogue « Update available »,
+  clic Oui, le picker sort (code 0), le helper caché (`powershell.exe` avec `-File
+  …\sam-update-…\apply-update.ps1 -Zip … -Hash 954c2050…`, pid enfant du picker) reste
+  en attente tant que `SAM.Game` tourne. Contrôlé toutes les 2 s pendant 10 s : helper
+  présent 5/5, dossier inchangé (12 fichiers, SHA-256 identiques), `update.zip` et
+  `apply-update.ps1` toujours dans le dossier temp, aucun `SAM.Picker` relancé. Après
+  fermeture de `SAM.Game` : nouveau picker `FileVersion 8.0.1.0` lancé 0,23 s plus tard,
+  titre « Steam Achievement Manager 8.0.1 | Pick a game... Any game... », 11 fichiers
+  identiques à l'archive officielle 8.0.1 (`git-log.txt` de 7.1.0 reste), aucun dialogue
+  après 10 s ; résidu attendu du helper 7.1.0 : dossier `sam-update-*` avec
+  `apply-update.ps1` seul (supprimé ensuite). Aucun correctif nécessaire.
+
 ## Décisions structurantes (ne pas rouvrir sans raison)
 
 - **Pas de PR sur l'amont.** Tout passe par le fork et ses releases ; `origin` ne reçoit
