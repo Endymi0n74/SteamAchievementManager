@@ -94,24 +94,6 @@ namespace SAM.API.Wrappers
         }
         #endregion
 
-        #region GetAchievement
-        [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
-        [return: MarshalAs(UnmanagedType.I1)]
-        private delegate bool NativeGetAchievement(
-            IntPtr self,
-            IntPtr name,
-            [MarshalAs(UnmanagedType.I1)] out bool isAchieved);
-
-        public bool GetAchievement(string name, out bool isAchieved)
-        {
-            using (var nativeName = NativeStrings.StringToStringHandle(name))
-            {
-                var call = this.GetFunction<NativeGetAchievement>(this.Functions.GetAchievement);
-                return call(this.ObjectAddress, nativeName.Handle, out isAchieved);
-            }
-        }
-        #endregion
-
         #region SetAchievement
         [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
         [return: MarshalAs(UnmanagedType.I1)]
@@ -168,41 +150,6 @@ namespace SAM.API.Wrappers
         public bool StoreStats()
         {
             return this.Call<bool, NativeStoreStats>(this.Functions.StoreStats, this.ObjectAddress);
-        }
-        #endregion
-
-        #region GetAchievementIcon
-        [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
-        private delegate int NativeGetAchievementIcon(IntPtr self, IntPtr name);
-
-        public int GetAchievementIcon(string name)
-        {
-            using (var nativeName = NativeStrings.StringToStringHandle(name))
-            {
-                return this.Call<int, NativeGetAchievementIcon>(
-                    this.Functions.GetAchievementIcon,
-                    this.ObjectAddress,
-                    nativeName.Handle);
-            }
-        }
-        #endregion
-
-        #region GetAchievementDisplayAttribute
-        [UnmanagedFunctionPointer(CallingConvention.ThisCall)]
-        private delegate IntPtr NativeGetAchievementDisplayAttribute(IntPtr self, IntPtr name, IntPtr key);
-
-        public string GetAchievementDisplayAttribute(string name, string key)
-        {
-            using (var nativeName = NativeStrings.StringToStringHandle(name))
-            using (var nativeKey = NativeStrings.StringToStringHandle(key))
-            {
-                var result = this.Call<IntPtr, NativeGetAchievementDisplayAttribute>(
-                    this.Functions.GetAchievementDisplayAttribute,
-                    this.ObjectAddress,
-                    nativeName.Handle,
-                    nativeKey.Handle);
-                return NativeStrings.PointerToString(result);
-            }
         }
         #endregion
 

@@ -719,7 +719,7 @@ namespace SAM.Picker
         private void OnTimer(object sender, EventArgs e)
         {
             this._CallbackTimer.Enabled = false;
-            this._SteamClient.RunCallbacks(false);
+            this._SteamClient.RunCallbacks();
             this._CallbackTimer.Enabled = true;
         }
 

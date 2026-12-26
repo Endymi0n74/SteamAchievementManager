@@ -120,11 +120,6 @@ namespace SAM.Game
             return encoding.GetString(data, 0, i);
         }
 
-        public static string ReadStringAscii(this Stream stream)
-        {
-            return stream.ReadStringInternalDynamic(Encoding.ASCII, '\0');
-        }
-
         public static string ReadStringUnicode(this Stream stream)
         {
             return stream.ReadStringInternalDynamic(Encoding.UTF8, '\0');

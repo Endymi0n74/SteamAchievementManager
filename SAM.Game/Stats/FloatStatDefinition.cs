@@ -33,6 +33,5 @@ namespace SAM.Game.Stats
 
         /// <summary>True for AVERAGE_RATE stats (UserStatType.AverageRate).</summary>
         public bool AverageRate;
-        public float DefaultValue;
     }
 }

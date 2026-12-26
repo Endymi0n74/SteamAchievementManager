@@ -71,40 +71,17 @@ namespace SAM.API
             return new StringHandle(p, true);
         }
 
-        public static unsafe string PointerToString(sbyte* bytes)
-        {
-            if (bytes == null)
-            {
-                return null;
-            }
-
-            int running = 0;
-
-            var b = bytes;
-            if (*b == 0)
-            {
-                return string.Empty;
-            }
-
-            while ((*b++) != 0)
-            {
-                running++;
-            }
-
-            return new string(bytes, 0, running, Encoding.UTF8);
-        }
-
-        public static unsafe string PointerToString(byte* bytes)
-        {
-            return PointerToString((sbyte*)bytes);
-        }
-
         public static unsafe string PointerToString(IntPtr nativeData)
         {
-            return PointerToString((sbyte*)nativeData.ToPointer());
+            return PointerToString((sbyte*)nativeData.ToPointer(), int.MaxValue);
         }
 
-        public static unsafe string PointerToString(sbyte* bytes, int length)
+        public static unsafe string PointerToString(IntPtr nativeData, int length)
+        {
+            return PointerToString((sbyte*)nativeData.ToPointer(), length);
+        }
+
+        private static unsafe string PointerToString(sbyte* bytes, int length)
         {
             if (bytes == null)
             {
@@ -126,16 +103,6 @@ namespace SAM.API
             }
 
             return new string(bytes, 0, running, Encoding.UTF8);
-        }
-
-        public static unsafe string PointerToString(byte* bytes, int length)
-        {
-            return PointerToString((sbyte*)bytes, length);
-        }
-
-        public static unsafe string PointerToString(IntPtr nativeData, int length)
-        {
-            return PointerToString((sbyte*)nativeData.ToPointer(), length);
         }
     }
 }

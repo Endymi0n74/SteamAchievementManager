@@ -30,7 +30,5 @@ namespace SAM.Game.Stats
         /// <summary>Maximum delta per store, or null when the schema has no maxchange.</summary>
         public int? MaxChange;
         public bool IncrementOnly;
-        public bool SetByTrustedGameServer;
-        public int DefaultValue;
     }
 }

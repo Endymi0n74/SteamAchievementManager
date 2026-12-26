@@ -42,7 +42,7 @@ namespace SAM.Game
 
         private readonly WebClient _IconDownloader = CreateIconDownloader();
 
-        private readonly List<Stats.AchievementInfo> _IconQueue = new();
+        private readonly Queue<Stats.AchievementInfo> _IconQueue = new();
         private readonly List<Stats.StatDefinition> _StatDefinitions = new();
 
         private readonly List<Stats.AchievementDefinition> _AchievementDefinitions = new();
@@ -228,9 +228,8 @@ namespace SAM.Game
                 Bitmap bitmap;
                 try
                 {
-                    using (MemoryStream stream = new())
+                    using (MemoryStream stream = new(e.Result, false))
                     {
-                        stream.Write(e.Result, 0, e.Result.Length);
                         bitmap = new(stream);
                     }
                 }
@@ -262,9 +261,7 @@ namespace SAM.Game
             this._DownloadStatusLabel.Text = $"Downloading {this._IconQueue.Count} icons...";
             this._DownloadStatusLabel.Visible = true;
 
-            var info = this._IconQueue[0];
-            this._IconQueue.RemoveAt(0);
-
+            var info = this._IconQueue.Dequeue();
 
             this._IconDownloader.DownloadDataAsync(
                 new Uri(_($"https://cdn.steamstatic.com/steamcommunity/public/images/apps/{this._GameId}/{(info.IsAchieved == true ? info.IconNormal : info.IconLocked)}")),
@@ -424,7 +421,7 @@ namespace SAM.Game
 
                         this._StatDefinitions.Add(new Stats.IntegerStatDefinition()
                         {
-                            Id = stat["name"].AsString(""),
+                            Id = id,
                             DisplayName = name,
                             MinValue = stat["min"].AsInteger(int.MinValue),
                             MaxValue = stat["max"].AsInteger(int.MaxValue),
@@ -432,8 +429,6 @@ namespace SAM.Game
                                 ? stat["maxchange"].AsInteger(0)
                                 : (int?)null,
                             IncrementOnly = stat["incrementonly"].AsBoolean(false),
-                            SetByTrustedGameServer = stat["bSetByTrustedGS"].AsBoolean(false),
-                            DefaultValue = stat["default"].AsInteger(0),
                             Permission = stat["permission"].AsInteger(0),
                         });
                         break;
@@ -448,7 +443,7 @@ namespace SAM.Game
 
                         this._StatDefinitions.Add(new Stats.FloatStatDefinition()
                         {
-                            Id = stat["name"].AsString(""),
+                            Id = id,
                             DisplayName = name,
                             MinValue = stat["min"].AsFloat(float.MinValue),
                             MaxValue = stat["max"].AsFloat(float.MaxValue),
@@ -457,7 +452,6 @@ namespace SAM.Game
                                 : (float?)null,
                             IncrementOnly = stat["incrementonly"].AsBoolean(false),
                             AverageRate = type == APITypes.UserStatType.AverageRate,
-                            DefaultValue = stat["default"].AsFloat(0.0f),
                             Permission = stat["permission"].AsInteger(0),
                         });
                         break;
@@ -491,7 +485,6 @@ namespace SAM.Game
                                         Description = desc,
                                         IconNormal = bit["display"]["icon"].AsString(""),
                                         IconLocked = bit["display"]["icon_gray"].AsString(""),
-                                        IsHidden = bit["display"]["hidden"].AsBoolean(false),
                                         Permission = bit["permission"].AsInteger(0),
                                     });
                                 }
@@ -962,7 +955,7 @@ namespace SAM.Game
 
                     info.ImageIndex = 0;
 
-                    this.AddAchievementToIconQueue(info, false);
+                    this.AddAchievementToIconQueue(info);
                     this._AchievementListView.Items.Add(item);
                 }
             }
@@ -1032,7 +1025,7 @@ namespace SAM.Game
             }
         }
 
-        private void AddAchievementToIconQueue(Stats.AchievementInfo info, bool startDownload)
+        private void AddAchievementToIconQueue(Stats.AchievementInfo info)
         {
             int imageIndex = this._AchievementImageList.Images.IndexOfKey(
                 info.IsAchieved == true ? info.IconNormal : info.IconLocked);
@@ -1043,12 +1036,7 @@ namespace SAM.Game
             }
             else
             {
-                this._IconQueue.Add(info);
-
-                if (startDownload == true)
-                {
-                    this.DownloadNextIcon();
-                }
+                this._IconQueue.Enqueue(info);
             }
         }
 
@@ -1193,7 +1181,7 @@ namespace SAM.Game
             this._CallbackTimer.Enabled = false;
             try
             {
-                this._SteamClient.RunCallbacks(false);
+                this._SteamClient.RunCallbacks();
             }
             finally
             {

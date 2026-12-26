@@ -156,7 +156,7 @@ namespace SAM.API
 
         private bool _RunningCallbacks;
 
-        public void RunCallbacks(bool server)
+        public void RunCallbacks()
         {
             if (this._RunningCallbacks == true)
             {
@@ -174,8 +174,7 @@ namespace SAM.API
                     {
                         var callbackId = message.Id;
                         foreach (ICallback callback in this._Callbacks.Where(
-                            candidate => candidate.Id == callbackId &&
-                                         candidate.IsServer == server))
+                            candidate => candidate.Id == callbackId))
                         {
                             callback.Run(message.ParamPointer);
                         }

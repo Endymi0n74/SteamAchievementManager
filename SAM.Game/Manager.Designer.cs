@@ -38,7 +38,6 @@
             this._ResetButton = new System.Windows.Forms.ToolStripButton();
             this._AchievementImageList = new System.Windows.Forms.ImageList(this.components);
             this._MainStatusStrip = new System.Windows.Forms.StatusStrip();
-            this._CountryStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this._GameStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this._DownloadStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this._CallbackTimer = new System.Windows.Forms.Timer(this.components);
@@ -134,18 +133,12 @@
             // _MainStatusStrip
             // 
             this._MainStatusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this._CountryStatusLabel,
             this._GameStatusLabel,
             this._DownloadStatusLabel});
             this._MainStatusStrip.Location = new System.Drawing.Point(0, 370);
             this._MainStatusStrip.Name = "_MainStatusStrip";
             this._MainStatusStrip.Size = new System.Drawing.Size(712, 22);
             this._MainStatusStrip.TabIndex = 4;
-            // 
-            // _CountryStatusLabel
-            // 
-            this._CountryStatusLabel.Name = "_CountryStatusLabel";
-            this._CountryStatusLabel.Size = new System.Drawing.Size(0, 17);
             // 
             // _GameStatusLabel
             // 
@@ -402,7 +395,6 @@
         private System.Windows.Forms.ToolStripButton _StoreButton;
         private System.Windows.Forms.ToolStripButton _ReloadButton;
         private System.Windows.Forms.StatusStrip _MainStatusStrip;
-        private System.Windows.Forms.ToolStripStatusLabel _CountryStatusLabel;
         private System.Windows.Forms.ToolStripStatusLabel _GameStatusLabel;
         private System.Windows.Forms.ImageList _AchievementImageList;
         private System.Windows.Forms.Timer _CallbackTimer;
