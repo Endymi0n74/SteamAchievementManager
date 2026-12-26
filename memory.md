@@ -186,6 +186,25 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   après 10 s ; résidu attendu du helper 7.1.0 : dossier `sam-update-*` avec
   `apply-update.ps1` seul (supprimé ensuite). Aucun correctif nécessaire.
 
+- **2026-12-26 (E2E abandon du helper après 3 min)** — Rejeu réel 7.1.0 → `v8.0.1`
+  avec `SAM.Game.exe 480` (Spacewar, 7.1.0, fenêtre « Steam Achievement Manager 7.1.0
+  | Spacewar ») laissé ouvert pendant toute l'attente : dialogue « Update available »
+  (boutons Oui/Non), clic Oui à 12:10:30, le picker sort (code 0) 0,99 s plus tard, le
+  helper caché (`powershell.exe` pid 57424, enfant du picker, `-File
+  …\sam-update-…\apply-update.ps1 -Zip … -Target D:\codex\tmp\gate\app710 -Executable
+  SAM.Picker.exe -Hash 954c2050…`) est créé 0,89 s après le clic. Relevés toutes les
+  ~15 s : helper présent 12/12, dossier inchangé (12 fichiers, SHA-256 identiques),
+  `update.zip` (216 000 o) et `apply-update.ps1` dans le dossier temp, aucun
+  `SAM.Picker`. À 12:13:33,051 (181,78 s après la création du helper, 182,68 s après
+  le clic), dialogue titre « Steam Achievement Manager - update failed » : « SAM is
+  still running, so the update was not applied. Close it and try again. » (bouton OK),
+  possédé par le pid du helper ; dossier toujours intact (12/12), aucun picker. Clic
+  OK : helper sorti 0,11 s plus tard ; 10 s après (SAM.Game encore ouvert) puis 10 s
+  après fermeture de `SAM.Game` : aucun picker relancé, les 12 fichiers identiques à
+  l'archive 7.1.0. Résidu attendu : dossier `sam-update-*` avec `update.zip` +
+  `apply-update.ps1` (le helper s'arrête avant le nettoyage). GATE RESULT: PASS.
+  Aucun correctif nécessaire.
+
 ## Décisions structurantes (ne pas rouvrir sans raison)
 
 - **Pas de PR sur l'amont.** Tout passe par le fork et ses releases ; `origin` ne reçoit
