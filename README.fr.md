@@ -111,6 +111,23 @@ La solution ne propose que des configurations `x86` (le jeu communique avec le c
 Steam 32 bits), il n'y a donc pas de build `Any CPU`. Les binaires sont écrits dans
 `upload\`.
 
+`release.ps1` compile la même solution Release, lit la version dans
+`SAM.Picker\SAM.Picker.csproj` (vérifiée par rapport à `SAM.Game` et `SAM.API`) et
+écrit les deux assets de release à la racine du dépôt :
+`SteamAchievementManager-<version>.zip` (pour `8.0.1` :
+`SteamAchievementManager-8.0.1.zip`) avec les 11 fichiers nécessaires à SAM
+(`LICENSE.txt`, `SAM.Picker.exe`, `SAM.Game.exe`, leurs fichiers `.config`,
+`SAM.API.dll` et ses cinq dépendances) et
+`SteamAchievementManager-<version>.zip.sha256`
+(`<sha256>  <nom du zip>`, minuscules, sans saut de ligne). Téléversez les deux
+fichiers comme assets de la release ; l'archive est montée sous un nom temporaire, donc
+un échec de création laisse la paire précédente intacte. Passez
+`-OutputDirectory <dossier>` pour écrire la paire ailleurs.
+
+```powershell
+powershell -File release.ps1
+```
+
 ## Tests
 
 Les tests unitaires vivent dans `SAM.Game.Tests` (xunit) et couvrent la logique pure :

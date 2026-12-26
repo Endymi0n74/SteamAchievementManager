@@ -20,7 +20,8 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
 - **Dernière version** : **8.0.1** (2026-12-26) — release GitHub `v8.0.1`, C# uniquement
   (`SteamAchievementManager-8.0.1.zip` + `.zip.sha256`, SHA-256 `954c2050…`), tag
   `v8.0.1` = `4d24755`. Releases précédentes : `7.1.0` (2026-10-09, tag `master` =
-  `455a0cd`) et `v8.0` (2026-11-01, asset zip incomplet). Amont : 7.0.x.
+  `455a0cd`) et `v8.0` (2026-11-01, retirée : archive incomplète, assets supprimés le
+  2026-12-26). Amont : 7.0.x.
 - **Grande nouveauté** : **mise à jour automatique** (`SAM.Picker/UpdateChecker.cs`) —
   contrôle silencieux au démarrage + bouton « Check for updates », vérification SHA-256
   avant extraction, helper PowerShell d'installation, relance automatique.
@@ -129,6 +130,36 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   publiée avec `SteamAchievementManager-8.0.1.zip` (216 000 o, 11 fichiers,
   ProductVersion `8.0.1+52bd12a`) + `.sha256` ; assets re-téléchargés : hash identique.
 
+- **2026-12-26 (script release)** — `release.ps1` à la racine : `dotnet build SAM.sln -c
+  Release`, lit `<Version>` dans `SAM.Picker\SAM.Picker.csproj` (vérifiée dans
+  `SAM.Game` et `SAM.API`), embarque `LICENSE.txt` + `upload\*.exe`, `*.dll`, `*.config`
+  (hors `.pdb`) dans `SteamAchievementManager-<version>.zip` (11 fichiers à plat, via
+  `.tmp`), puis écrit `<zip>.sha256` (hash minuscule, deux espaces, nom, sans saut de
+  ligne) ; `-OutputDirectory` pour écrire ailleurs. Testé : 11 entrées identiques à
+  `upload\`/`LICENSE.txt`, `sha256sum -c` OK, même hash avec `-OutputDirectory` ; assets
+  publiés 8.0.1 restaurés après le test. README.md/README.fr.md et AGENTS.md mis à
+  jour ; non commité.
+
+- **2026-12-26 (v8.0 retirée)** — Pour éviter tout téléchargement de l'archive
+  incomplète de `v8.0` : suppression des deux assets (`SteamAchievementManager-8.0.zip`
+  56 579 o et `.sha256`) via `gh release delete-asset`, titre « SAM v8.0 (withdrawn) »
+  et corps remplacé par une note renvoyant vers `v8.0.1` ; release et tag `v8.0`
+  conservés pour l'historique. Vérifié : plus aucun asset sur `v8.0`, ancienne URL
+  d'asset en 404, `v8.0.1` toujours « Latest » avec ses deux assets intacts.
+
+- **2026-12-26 (E2E auto-update 7.1.0 → v8.0.1)** — Rejeu réel depuis l'archive publiée
+  `7.1.0` (12 fichiers, exe `7.1.0.0`) installée dans `D:\codex\tmp` : dialogue « Update
+  available » (« A new version is available: v8.0.1 (you are running 7.1.0) »), clic Oui
+  (`BM_CLICK` IDYES), téléchargement des assets de la release `v8.0.1`, vérification
+  SHA-256, sortie du picker (code 0), extraction par le helper PowerShell puis relance en
+  « Steam Achievement Manager 8.0.1 | Pick a game... Any game... » (`FileVersion
+  8.0.1.0`, `ProductVersion 8.0.1+52bd12a`), aucun dialogue après le contrôle
+  silencieux ; les 11 fichiers correspondent octet pour octet à l'archive officielle
+  8.0.1 (`git-log.txt` de 7.1.0 reste en place). Seul résidu : le dossier `sam-update-*`
+  du helper 7.1.0 (il ne supprime que `update.zip`) ; le helper 8.0.1, extrait de
+  `UpdateChecker.cs` et lancé avec les mêmes arguments, supprime tout le dossier et
+  relance en 8.0.1. Aucun correctif nécessaire.
+
 ## Décisions structurantes (ne pas rouvrir sans raison)
 
 - **Pas de PR sur l'amont.** Tout passe par le fork et ses releases ; `origin` ne reçoit
@@ -197,15 +228,18 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
 ## État actuel / à faire
 
 - **Releases publiées** : `7.1.0` (2026-10-09 ; tag `455a0cd`, 68 tests, E2E auto-update
-  OK) ; `v8.0` (2026-11-01) : asset zip incomplet ; `v8.0.1` (2026-12-26, latest) : C#
-  complet, tag `v8.0.1` = `4d24755`, SHA-256 `954c2050…`, CI verte.
-- **master (fork)** : `b4e0083` nettoyage C#, `52bd12a` passage en 8.0.1 + retrait du
-  portage Rust + CI C# seule, `4d24755` archive 8.0.1 (tag `v8.0.1`) ; suivi d'un
-  commit mémoire.
+  OK) ; `v8.0` (2026-11-01) : retirée le 2026-12-26 (assets incomplets supprimés, titre
+  « SAM v8.0 (withdrawn) », note renvoyant vers `v8.0.1` ; tag `v8.0` conservé) ;
+  `v8.0.1` (2026-12-26, latest) : C# complet, tag `v8.0.1` = `4d24755`, SHA-256
+  `954c2050…`, CI verte.
+- **master (fork)** : `3c5b8dd` (2026-12-26) — `b4e0083` nettoyage C#, `52bd12a` passage
+  en 8.0.1 + retrait du portage Rust + CI C# seule, `4d24755` archive 8.0.1 (tag
+  `v8.0.1`), `3c5b8dd` mémoire ; `release.ps1` + READMEs + AGENTS + `memory.md`
+  non commités.
 - **Ouvert / facultatif** :
   - adoucir le libellé « > 5000 jeux » si la bibliothèque de la machine est légitime
     (6637 jeux remontés pendant les tests) ;
   - #439 reste indéterminé, #609 reste sur la PR amont #613 ;
-  - la prochaine version = bump `<Version>` dans les 3 `.csproj`, build + tests, zip +
-    `.sha256`, `gh release create` — les versions précédentes sont prévenues
-    automatiquement.
+  - la prochaine version = bump `<Version>` dans les 3 `.csproj`, build + tests,
+    `powershell -File release.ps1` (zip + `.sha256` à la racine), `gh release create` —
+    les versions précédentes sont prévenues automatiquement.

@@ -48,6 +48,7 @@ dotnet test SAM.sln -c Release
 ```
 - La solution n'a que des configurations `x86` (le client Steam est en 32 bits). N'ajoute pas de build `Any CPU`.
 - Les binaires vont dans `upload\`. Ne les versionne pas.
+- `powershell -File release.ps1` construit l'archive C# complète (`SteamAchievementManager-<version>.zip`, 11 fichiers) et son `.sha256` à la racine, comme pour la 8.0.1.
 - Les tests unitaires sont dans `SAM.Game.Tests` (xunit). Ils couvrent la logique pure : parsing KeyValue du schéma, contraintes des statistiques, messages d'erreur Steam, logique de mise à jour.
 - Avant de déclarer une tâche terminée : build et tests passent.
 

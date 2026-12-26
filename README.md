@@ -104,6 +104,21 @@ dotnet build SAM.sln -c Release
 The solution only has `x86` configurations (the game communicates with the 32-bit Steam
 client), so there is no `Any CPU` build. Binaries are written to `upload\`.
 
+`release.ps1` builds the same Release solution, reads the version from
+`SAM.Picker\SAM.Picker.csproj` (checked against `SAM.Game` and `SAM.API`) and writes
+the two release assets at the repository root: `SteamAchievementManager-<version>.zip`
+(for `8.0.1`: `SteamAchievementManager-8.0.1.zip`) with the 11 files SAM needs to run
+(`LICENSE.txt`, `SAM.Picker.exe`, `SAM.Game.exe`, their `.config` files, `SAM.API.dll`
+and its five dependencies) and `SteamAchievementManager-<version>.zip.sha256`
+(`<sha256>  <zip name>`, lowercase, no trailing newline). Upload both files as the
+release assets; the archive is staged under a temporary name, so a pack failure
+leaves the previous pair intact. Pass `-OutputDirectory <folder>` to write the pair
+elsewhere.
+
+```powershell
+powershell -File release.ps1
+```
+
 ## Tests
 
 Unit tests live in `SAM.Game.Tests` (xunit) and cover the pure logic: schema (KeyValue)
