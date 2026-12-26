@@ -205,6 +205,32 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   `apply-update.ps1` (le helper s'arrête avant le nettoyage). GATE RESULT: PASS.
   Aucun correctif nécessaire.
 
+- **2026-12-26 (E2E abandon du helper après 3 min, helper 8.0.1)** — Rejeu réel
+  8.0.1 → `v8.0.2` factice : copie de test du `SAM.Picker.exe` 8.0.1 publié (archive
+  officielle, 11 fichiers, extraite dans `D:\codex\tmp\gate801\app801`) où seule la
+  chaîne d'URL de l'API est remplacée à longueur égale (79 car.) par un serveur local
+  (`http://127.0.0.1:8123/…`, release `v8.0.2` servant l'archive 8.0.1 officielle et
+  son `.sha256`), `SAM.Game.exe 480` (8.0.1, fenêtre « Steam Achievement Manager 8.0.1
+  | Spacewar ») laissé ouvert pendant toute l'attente : dialogue « Update available »
+  (« A new version is available: v8.0.2 (you are running 8.0.1) », boutons Oui/Non),
+  clic Oui à 16:25:00,754, le picker sort (code 0) 0,07 s plus tard, le helper caché
+  (`powershell.exe` pid 13368, créé 0,02 s après le clic et détecté à +0,46 s,
+  `-File …\sam-update-…\apply-update.ps1 -Zip … -Target D:\codex\tmp\gate801\app801
+  -Executable SAM.Picker.exe -Hash 954c2050…`) laisse `apply-update.ps1` (3504 o,
+  identique octet pour octet à `UpdaterScript` de `UpdateChecker.cs` 8.0.1) et
+  `update.zip` (216 000 o) dans le dossier temp (`%TEMP%` = `D:\codex\tmp\gate801\temp`).
+  Relevés toutes les ~15 s : helper présent 12/12, dossier inchangé (11 fichiers,
+  SHA-256 identiques), aucun `SAM.Picker`. À 16:28:02,216 (181,44 s après la
+  création du helper, 181,46 s après le clic), dialogue titre « Steam Achievement
+  Manager - update failed » : « SAM is still running, so the update was not applied.
+  Close it and try again. » (bouton OK), possédé par le pid du helper ; dossier
+  toujours intact (11/11), aucun picker. Clic OK : helper sorti 0,12 s plus tard ;
+  10 s après (SAM.Game encore ouvert) puis 10 s après fermeture de `SAM.Game` : aucun
+  picker relancé, 11 fichiers identiques au relevé initial (10 identiques à l'archive
+  officielle 8.0.1, `SAM.Picker.exe` = copie patchée). Résidu attendu : dossier
+  `sam-update-*` avec `apply-update.ps1` + `update.zip` (le helper s'arrête avant le
+  nettoyage). GATE RESULT: PASS. Aucun correctif nécessaire.
+
 ## Décisions structurantes (ne pas rouvrir sans raison)
 
 - **Pas de PR sur l'amont.** Tout passe par le fork et ses releases ; `origin` ne reçoit
