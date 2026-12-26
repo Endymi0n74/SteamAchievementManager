@@ -68,7 +68,7 @@ dotnet test SAM.sln -c Release
 7. Le corps explique le *quoi* et le *pourquoi*, pas le *comment*.
 
 ## Version et licence
-- La version affichée suit ce fork : `7.1.0` signifie « 7.0.x plus les changements du fork ». Garde-la synchronisée entre le code, la release et le README.
+- La version affichée suit ce fork : `8.0.1` signifie « 7.0.x plus les changements du fork ». Garde-la synchronisée entre le code, la release et le README.
 - Le projet reste sous licence zlib (voir `LICENSE.txt`). Garde la mention de l'original et le marquage « version modifiée » exigé par la licence.
 
 ## Définition de « terminé »

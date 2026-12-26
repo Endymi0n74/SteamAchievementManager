@@ -11,7 +11,7 @@ succès et les statistiques de la plateforme de jeux PC Steam. Elle exige le
 [client Steam](https://store.steampowered.com/about/), un compte Steam et un accès réseau.
 Steam doit être lancé et l'utilisateur connecté.
 
-Release actuelle : **7.1.0** (les releases open-source d'amont s'arrêtent à 7.0.x).
+Release actuelle : **8.0.1** (les releases open-source d'amont s'arrêtent à 7.0.x).
 
 ## Pourquoi un fork ?
 
@@ -23,7 +23,13 @@ automatique** pour que vous n'ayez pas à surveiller le dépôt.
 SAM ne parle toujours qu'à votre **client Steam local**. La seule chose que le fork
 télécharge depuis GitHub est son propre paquet de mise à jour.
 
-## Nouveautés de 7.1.0 (par rapport à l'amont 7.0.x)
+## Nouveautés de 8.0.1 (par rapport à l'amont 7.0.x)
+
+**8.0** : les succès en attente sont enregistrés depuis l'état mémorisé au lieu de la
+liste visible, les lectures de flux en échec lèvent une erreur au lieu de renvoyer des
+zéros, la vérification SHA-256 d'une release est obligatoire avant d'installer une mise
+à jour, et le sélecteur n'a plus de course avec les callbacks Steam. **8.0.1** apporte
+l'archive C# complète (celle de v8.0 ne contenait que les deux exécutables).
 
 ### Mise à jour automatique
 
@@ -85,7 +91,7 @@ statistiques) n'est lu ni écrit par elle.
 
 ## Téléchargement et installation
 
-1. Téléchargez `SteamAchievementManager-7.1.0.zip` depuis la page des
+1. Téléchargez `SteamAchievementManager-8.0.1.zip` depuis la page des
    [releases](https://github.com/Endymi0n74/SteamAchievementManager/releases/latest).
 2. Extrayez-le là où vous gardez SAM.
 3. Lancez `SAM.Picker.exe`.
@@ -115,6 +121,9 @@ logique de mise à jour.
 dotnet test SAM.sln -c Release
 ```
 
+La CI (`.github/workflows/ci.yml`) lance le build et les tests C# à chaque push, à
+chaque pull request et à la demande.
+
 ## Périmètre de ce fork
 
 - Les correctifs et fonctionnalités sont développés et publiés **ici** ; seules trois pull
@@ -122,7 +131,7 @@ dotnet test SAM.sln -c Release
   (build + correctifs), [#644](https://github.com/gibbed/SteamAchievementManager/pull/644)
   (tests), [#645](https://github.com/gibbed/SteamAchievementManager/pull/645) (mise à jour
   automatique).
-- La numérotation suit le fork : **7.1.0** signifie « 7.0.x plus les changements ci-dessus ».
+- La numérotation suit le fork : **8.0.1** signifie « 7.0.x plus les changements ci-dessus ».
 - Les titres des fenêtres dérivent du version d'assembly : ils ne peuvent plus dériver.
 
 ## Crédits et licence

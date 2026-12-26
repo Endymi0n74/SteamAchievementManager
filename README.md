@@ -11,7 +11,7 @@ achievements and statistics in the popular PC gaming platform Steam. This applic
 requires the [Steam client](https://store.steampowered.com/about/), a Steam account and
 network access. Steam must be running and the user must be logged in.
 
-Current release: **7.1.0** (upstream open-source releases stop at 7.0.x).
+Current release: **8.0.1** (upstream open-source releases stop at 7.0.x).
 
 ## Why a fork?
 
@@ -23,7 +23,13 @@ the repository.
 SAM still only talks to your **local Steam client**. The only thing the fork downloads
 from GitHub is its own update package.
 
-## What's new in 7.1.0 (versus upstream 7.0.x)
+## What's new in 8.0.1 (versus upstream 7.0.x)
+
+**8.0**: pending achievements are stored from the recorded state instead of the visible
+list, failing stream reads raise instead of returning zeroed bytes, a release must
+publish a valid SHA-256 before an update is installed, and the game picker no longer
+races with Steam callbacks. **8.0.1** ships the complete C# release archive (the v8.0
+archive held only the two executables).
 
 ### Automatic updates
 
@@ -80,7 +86,7 @@ written by it.
 
 ## Download and install
 
-1. Download `SteamAchievementManager-7.1.0.zip` from the
+1. Download `SteamAchievementManager-8.0.1.zip` from the
    [releases page](https://github.com/Endymi0n74/SteamAchievementManager/releases/latest).
 2. Extract it wherever you keep SAM.
 3. Run `SAM.Picker.exe`.
@@ -107,13 +113,16 @@ parsing, statistic constraints, the Steam error messages and the update logic.
 dotnet test SAM.sln -c Release
 ```
 
+CI (`.github/workflows/ci.yml`) runs the C# build and tests on every push, every pull
+request and on demand.
+
 ## Scope of this fork
 
 - Fixes and features are developed and published **here**; only three pull requests have
   been proposed upstream: [#643](https://github.com/gibbed/SteamAchievementManager/pull/643)
   (build and fixes), [#644](https://github.com/gibbed/SteamAchievementManager/pull/644)
   (tests), [#645](https://github.com/gibbed/SteamAchievementManager/pull/645) (auto-update).
-- Version numbering follows the fork: **7.1.0** means “7.0.x plus the changes below”.
+- Version numbering follows the fork: **8.0.1** means “7.0.x plus the changes below”.
 - The window titles derive from the assembly version, so they can no longer go stale.
 
 ## Attribution and license

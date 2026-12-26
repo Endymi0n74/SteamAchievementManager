@@ -17,15 +17,16 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   mélanger** avec les deux autres sujets du workspace : `D:\Codex\tsbak-gui` (**task-gui**)
   et l'outillage **REA** (`D:\Codex\tools\memory.md`). Aucune dépendance ni logique
   commune ; ne pas rouvrir sans demande explicite.
-- **Dernière version** : **7.1.0** (2026-10-09) — release GitHub `7.1.0`
-  (`SteamAchievementManager-7.1.0.zip` + `.zip.sha256`), tag = `master` = `455a0cd`.
-  Amont : 7.0.x.
+- **Dernière version** : **8.0.1** (2026-12-26) — C# uniquement
+  (`SteamAchievementManager-8.0.1.zip` + `.zip.sha256`), release `v8.0.1` à publier ;
+  releases publiées : `7.1.0` (2026-10-09, tag `master` = `455a0cd`) et `v8.0`
+  (2026-11-01, asset zip incomplet). Amont : 7.0.x.
 - **Grande nouveauté** : **mise à jour automatique** (`SAM.Picker/UpdateChecker.cs`) —
   contrôle silencieux au démarrage + bouton « Check for updates », vérification SHA-256
   avant extraction, helper PowerShell d'installation, relance automatique.
-- **Tests** : `SAM.Game.Tests` (xunit, net48, x86) — **68 tests**, `dotnet test SAM.sln -c Release`.
-- **État** : release publiée, testée de bout en bout (7.0.0 → 7.1.0), fork à jour (12
-  commits devant l'amont).
+- **Tests** : `SAM.Game.Tests` (xunit, net48, x86) — **78 tests**, `dotnet test SAM.sln -c Release`.
+- **État** : fork **C# uniquement** (portage Rust supprimé le 2026-12-26) ; 8.0.1 prête
+  (archive C# complète), release `v8.0.1` à publier.
 
 ## Dates clés
 
@@ -98,10 +99,38 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   nettoyage C# (`chore/dead-code-cleanup`), les zip/sha C# reconstruits ; l'asset v8.0
   GitHub reste à re-téléverser.
 
+- **2026-12-26 (doc)** — `README.md` et `README.fr.md` documentent le portage Rust
+  (`rust/` : workspace `sam-core`/`sam-picker`/`sam-game`, cible 32 bits, prérequis,
+  tests) et les scripts `rust/build.ps1` (exes dans `rust/dist/`) et `rust/release.ps1`
+  (zip + `.zip.sha256` dans `rust/dist/`, format des assets de release, tag = version
+  Cargo) ; section Tests : `cargo test --workspace` et CI.
+
+- **2026-12-26 (version 8.0.1)** — Version passée à **8.0.1** pour distinguer les builds
+  corrigés de la release `v8.0` (asset incomplet) : `<Version>`/`AssemblyVersion`/
+  `FileVersion` des 3 `.csproj`, `[workspace.package] version` de `rust/Cargo.toml`,
+  `rust/Cargo.lock` (`sam-core`/`sam-game`/`sam-picker`), test `current_version_is_sane`
+  (`8.0.1`), README.md/README.fr.md (release actuelle, nouveautés, téléchargement,
+  exemples de zip et de tag). Vérifié : build C# Release + 78 tests, exes
+  `8.0.1.0`/`8.0.1+51abe65` ; Rust fmt, clippy `-D warnings`, 74 tests (+1 ignoré),
+  `rust/release.ps1`. Assets 8.0.1 reconstruits : C# `SteamAchievementManager-8.0.1.zip`
+  (11 fichiers, SHA-256 `fd1d46a8…`) + `.sha256` à la racine (remplacent les fichiers
+  8.0 suivis) ; Rust `rust/dist/SteamAchievementManager-8.0.1.zip` (2 exes, SHA-256
+  `80db2032…`) + `.sha256`. Rien commité ni publié.
+
+- **2026-12-26 (C# seulement)** — Décision : le fork reste sur le **C#** pour les
+  prochaines versions ; le portage Rust est supprimé (`rust/` retiré, job Rust de la CI
+  retiré, sections Rust des READMEs retirées). Mesures 8.0.1 avec Steam lancé (6
+  lancements) : C# 211 Ko zippé / 539 Ko décompressé / ~70 Mo de working set / ~232 ms
+  pour ouvrir la fenêtre ; Rust 6,08 Mo / 13,0 Mo / ~106 Mo / ~115 ms → C# ~25× plus
+  léger sur disque, ~1,5× en mémoire, ~0,1 s plus lent à ouvrir.
+
 ## Décisions structurantes (ne pas rouvrir sans raison)
 
 - **Pas de PR sur l'amont.** Tout passe par le fork et ses releases ; `origin` ne reçoit
   jamais rien.
+- **C# uniquement** (2026-12-26) : le portage Rust (`rust/`, supprimé) est abandonné ;
+  les prochaines versions restent en C# (.NET Framework 4.8, x86). Raison : bien plus
+  léger sur disque et en mémoire, pour ~0,1 s d'ouverture en plus.
 - **Numérotation du fork** : `7.1.0` = « 7.0.x + les changements du fork ». Les titres de
   fenêtre dérivent de `UpdateChecker.CurrentVersion` (plus de « 7.0 » codé en dur).
 - **Convention de release** reprise d'amont : tag `X.Y.Z`, nom de release `X.Y.Z`, assets
@@ -163,14 +192,13 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
 ## État actuel / à faire
 
 - **Releases publiées** : `7.1.0` (2026-10-09 ; tag `455a0cd`, 68 tests, E2E auto-update
-  OK) ; `v8.0` (2026-11-01) : asset zip incomplet, zip + `.sha256` reconstruits locaux à
-  re-téléverser.
-- **master (fork)** : `26ccb05` (2026-12-26) — `cc239e0` portage Rust (`rust/`) + CI
-  GitHub Actions verte (runs 51865142213 et 51866071899), `26ccb05` mémoire ; le nettoyage
-  C# reste non commité sur la branche `chore/dead-code-cleanup`.
+  OK) ; `v8.0` (2026-11-01) : asset zip incomplet ; `v8.0.1` : à publier (C# uniquement).
+- **master (fork)** : `51abe65` (2026-12-26) + commits du 2026-12-26 — nettoyage C#,
+  passage en 8.0.1, retrait du portage Rust, archive 8.0.1.
 - **Ouvert / facultatif** :
   - adoucir le libellé « > 5000 jeux » si la bibliothèque de la machine est légitime
     (6637 jeux remontés pendant les tests) ;
   - #439 reste indéterminé, #609 reste sur la PR amont #613 ;
   - la prochaine version = bump `<Version>` dans les 3 `.csproj`, build + tests, zip +
-    `.sha256`, `gh release create` — les 7.1.0 sont prévenus automatiquement.
+    `.sha256`, `gh release create` — les versions précédentes sont prévenues
+    automatiquement.
