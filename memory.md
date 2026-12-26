@@ -17,16 +17,16 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   mélanger** avec les deux autres sujets du workspace : `D:\Codex\tsbak-gui` (**task-gui**)
   et l'outillage **REA** (`D:\Codex\tools\memory.md`). Aucune dépendance ni logique
   commune ; ne pas rouvrir sans demande explicite.
-- **Dernière version** : **8.0.1** (2026-12-26) — C# uniquement
-  (`SteamAchievementManager-8.0.1.zip` + `.zip.sha256`), release `v8.0.1` à publier ;
-  releases publiées : `7.1.0` (2026-10-09, tag `master` = `455a0cd`) et `v8.0`
-  (2026-11-01, asset zip incomplet). Amont : 7.0.x.
+- **Dernière version** : **8.0.1** (2026-12-26) — release GitHub `v8.0.1`, C# uniquement
+  (`SteamAchievementManager-8.0.1.zip` + `.zip.sha256`, SHA-256 `954c2050…`), tag
+  `v8.0.1` = `4d24755`. Releases précédentes : `7.1.0` (2026-10-09, tag `master` =
+  `455a0cd`) et `v8.0` (2026-11-01, asset zip incomplet). Amont : 7.0.x.
 - **Grande nouveauté** : **mise à jour automatique** (`SAM.Picker/UpdateChecker.cs`) —
   contrôle silencieux au démarrage + bouton « Check for updates », vérification SHA-256
   avant extraction, helper PowerShell d'installation, relance automatique.
 - **Tests** : `SAM.Game.Tests` (xunit, net48, x86) — **78 tests**, `dotnet test SAM.sln -c Release`.
-- **État** : fork **C# uniquement** (portage Rust supprimé le 2026-12-26) ; 8.0.1 prête
-  (archive C# complète), release `v8.0.1` à publier.
+- **État** : fork **C# uniquement** (portage Rust supprimé le 2026-12-26) ; release
+  `v8.0.1` publiée (archive C# complète, 11 fichiers), CI GitHub Actions C# verte.
 
 ## Dates clés
 
@@ -122,7 +122,12 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
   retiré, sections Rust des READMEs retirées). Mesures 8.0.1 avec Steam lancé (6
   lancements) : C# 211 Ko zippé / 539 Ko décompressé / ~70 Mo de working set / ~232 ms
   pour ouvrir la fenêtre ; Rust 6,08 Mo / 13,0 Mo / ~106 Mo / ~115 ms → C# ~25× plus
-  léger sur disque, ~1,5× en mémoire, ~0,1 s plus lent à ouvrir.
+  léger sur disque, ~1,5× en mémoire, ~0,1 s plus lent à ouvrir. Commits poussés sur
+  `fork/master` : `b4e0083` (nettoyage C#), `52bd12a` (8.0.1 + retrait Rust +
+  CI/documentation), `4d24755` (archive + `.sha256`, SHA-256 `954c2050…`) ; CI run
+  51915685651 verte (C# 53 s) ; release GitHub `v8.0.1` (« SAM v8.0.1 », tag `4d24755`)
+  publiée avec `SteamAchievementManager-8.0.1.zip` (216 000 o, 11 fichiers,
+  ProductVersion `8.0.1+52bd12a`) + `.sha256` ; assets re-téléchargés : hash identique.
 
 ## Décisions structurantes (ne pas rouvrir sans raison)
 
@@ -192,9 +197,11 @@ complément de [`README.md`](README.md) (anglais) et [`README.fr.md`](README.fr.
 ## État actuel / à faire
 
 - **Releases publiées** : `7.1.0` (2026-10-09 ; tag `455a0cd`, 68 tests, E2E auto-update
-  OK) ; `v8.0` (2026-11-01) : asset zip incomplet ; `v8.0.1` : à publier (C# uniquement).
-- **master (fork)** : `51abe65` (2026-12-26) + commits du 2026-12-26 — nettoyage C#,
-  passage en 8.0.1, retrait du portage Rust, archive 8.0.1.
+  OK) ; `v8.0` (2026-11-01) : asset zip incomplet ; `v8.0.1` (2026-12-26, latest) : C#
+  complet, tag `v8.0.1` = `4d24755`, SHA-256 `954c2050…`, CI verte.
+- **master (fork)** : `b4e0083` nettoyage C#, `52bd12a` passage en 8.0.1 + retrait du
+  portage Rust + CI C# seule, `4d24755` archive 8.0.1 (tag `v8.0.1`) ; suivi d'un
+  commit mémoire.
 - **Ouvert / facultatif** :
   - adoucir le libellé « > 5000 jeux » si la bibliothèque de la machine est légitime
     (6637 jeux remontés pendant les tests) ;
